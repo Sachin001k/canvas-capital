@@ -42,7 +42,7 @@ function Index() {
             <img
               src={art1}
               alt="Acrylic painting of a quiet Indian street"
-              className="w-full h-[60vh] object-cover"
+              className="w-full h-[50vh] md:h-[60vh] object-cover"
               loading="lazy"
             />
           </Reveal>
@@ -117,12 +117,14 @@ function Index() {
             </Link>
           </div>
           <Reveal className="md:col-span-7 zoom-wrap">
-            <img
-              src={featuredArt}
-              alt="Mother and Child – original acrylic painting"
-              className="w-full h-[80vh] object-cover"
-              loading="lazy"
-            />
+            <Link to="/work" className="block" aria-label="Enter the gallery">
+              <img
+                src={featuredArt}
+                alt="Mother and Child – original acrylic painting"
+                className="w-full h-[60vh] md:h-[80vh] object-cover"
+                loading="lazy"
+              />
+            </Link>
           </Reveal>
         </div>
       </section>

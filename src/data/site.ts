@@ -14,7 +14,7 @@ export const site = {
   },
 
   links: {
-    instagram: PLACEHOLDER, // TODO: real Instagram profile URL
+    instagram: "https://www.instagram.com/mycanvasdreams/", // TODO: confirm profile URL
     instagramHandle: "@mycanvasdreams", // TODO: confirm handle
     researchPaper: PLACEHOLDER, // TODO: link to the GST paper (PDF or Google Drive)
     sevaSahayog: "https://sevasahayog.org/",

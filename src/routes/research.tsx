@@ -26,7 +26,7 @@ export const Route = createFileRoute("/research")({
 function ResearchPage() {
   return (
     <>
-      <section className="pt-40 pb-12 mx-auto max-w-[1500px] px-6 md:px-10">
+      <section className="pt-48 pb-12 mx-auto max-w-[1500px] px-6 md:px-10">
         <Reveal>
           <p className="eyebrow mb-8">Volume 03 — Research</p>
         </Reveal>

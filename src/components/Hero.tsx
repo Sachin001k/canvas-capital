@@ -15,7 +15,7 @@ export function Hero() {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, -200]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] pt-28 pb-20 overflow-hidden">
+    <section ref={ref} className="relative min-h-[100svh] pt-36 lg:pt-40 pb-16 overflow-hidden">
       <div className="mx-auto max-w-[1500px] px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7 relative z-10">
           <motion.p
@@ -27,7 +27,7 @@ export function Hero() {
             Vol. 01 — An Editorial Practice
           </motion.p>
 
-          <h1 className="display-xl">
+          <h1 className="display-xl" style={{ fontSize: "clamp(3rem, 7.5vw, 9rem)" }}>
             <motion.span
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -40,7 +40,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1], delay: 0.5 }}
-              className="block italic-serif"
+              className="block italic-serif whitespace-nowrap"
               style={{ color: "var(--burgundy)" }}
             >
               on Inequality.
@@ -88,7 +88,11 @@ export function Hero() {
             transition={{ duration: 1.6, ease: [0.2, 0.8, 0.2, 1], delay: 0.4 }}
             className="absolute inset-0"
           >
-            <img src={collage} alt="" className="w-full h-full object-cover object-center" />
+            <img
+              src={collage}
+              alt="Moonlit Leopard, painting by Ayontika Naha"
+              className="w-full h-full object-cover object-center"
+            />
           </motion.div>
 
           <motion.div
@@ -106,15 +110,15 @@ export function Hero() {
             initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.4, delay: 1.1 }}
-            className="absolute -right-6 top-6 w-32 md:w-44 aspect-[4/3] shadow-2xl ring-1 ring-border/40 hidden md:block bg-background"
+            className="absolute -right-2 top-6 w-32 md:w-44 aspect-[4/3] shadow-2xl ring-1 ring-border/40 hidden md:block bg-background"
           >
             <img src={research} alt="" className="w-full h-full object-cover" />
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-muted-foreground">
+      {/* Scroll cue — only on tall screens, where it can't collide with the buttons */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden [@media(min-height:900px)]:flex flex-col items-center gap-3 text-muted-foreground">
         <span className="eyebrow">Scroll</span>
         <motion.div
           className="w-px h-10 bg-foreground/40 origin-top"

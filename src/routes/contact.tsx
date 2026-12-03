@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { useState } from "react";
+import { ExternalLink } from "@/components/ExternalLink";
+import { site, whatsappLink } from "@/data/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -24,7 +26,7 @@ export const Route = createFileRoute("/contact")({
 
 const interests = ["Collaborate", "Art inquiries", "Workshops", "Research discussions"] as const;
 
-const CONTACT_EMAIL = "hello@mycanvasdreams.com";
+const CONTACT_EMAIL = site.email;
 // Free key from https://web3forms.com — set VITE_WEB3FORMS_KEY in .env (or the host's env settings).
 // Without it, the form falls back to opening the visitor's email app with the message pre-filled.
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
@@ -83,7 +85,7 @@ function ContactPage() {
 
   return (
     <>
-      <section className="pt-40 pb-12 mx-auto max-w-[1500px] px-6 md:px-10">
+      <section className="pt-48 pb-12 mx-auto max-w-[1500px] px-6 md:px-10">
         <Reveal>
           <p className="eyebrow mb-8">Volume 06 — Contact</p>
         </Reveal>
@@ -108,38 +110,52 @@ function ContactPage() {
           <div className="md:col-span-4 space-y-10">
             <div>
               <p className="eyebrow mb-3">Email</p>
-              <a href="mailto:hello@mycanvasdreams.com" className="story-link text-xl italic-serif">
-                hello@mycanvasdreams.com
-              </a>
+              <ExternalLink
+                href={`mailto:${site.email}`}
+                className="story-link text-xl italic-serif break-all"
+              >
+                {site.email}
+              </ExternalLink>
+            </div>
+            <div>
+              <p className="eyebrow mb-3">WhatsApp</p>
+              <ExternalLink
+                href={whatsappLink("Hi Ayontika! I found your website and wanted to get in touch.")}
+                className="story-link text-xl italic-serif"
+              >
+                {site.whatsapp.display}
+              </ExternalLink>
             </div>
             <div>
               <p className="eyebrow mb-3">Instagram</p>
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="story-link text-xl italic-serif"
-              >
-                @mycanvasdreams
-              </a>
+              <ExternalLink href={site.links.instagram} className="story-link text-xl italic-serif">
+                {site.links.instagramHandle}
+              </ExternalLink>
             </div>
             <div>
               <p className="eyebrow mb-3">Based in</p>
-              <p className="text-xl italic-serif">Mumbai, India</p>
+              <p className="text-xl italic-serif">{site.city}</p>
             </div>
           </div>
 
           <form onSubmit={onSubmit} className="md:col-span-8 space-y-10">
             <Field label="Name">
-              <input required name="name" className="field" placeholder="Your full name" />
+              <input
+                required
+                name="name"
+                autoComplete="name"
+                className="field"
+                placeholder="Your full name"
+              />
             </Field>
             <Field label="Email">
               <input
                 required
                 name="email"
                 type="email"
+                autoComplete="email"
                 className="field"
-                placeholder="you@studio.com"
+                placeholder="you@example.com"
               />
             </Field>
             <Field label="Message">
@@ -161,6 +177,7 @@ function ContactPage() {
                     <button
                       type="button"
                       key={i}
+                      aria-pressed={on}
                       onClick={() => toggle(i)}
                       className={`px-5 py-2.5 rounded-full border text-sm transition-all duration-500 ${
                         on
@@ -185,21 +202,33 @@ function ContactPage() {
             />
 
             <button
+              type="submit"
               disabled={status === "sending"}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-foreground text-background text-sm hover:bg-[var(--forest)] transition-colors duration-500"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-foreground text-background text-sm hover:bg-[var(--forest)] transition-colors duration-500 disabled:opacity-60"
             >
-              {status === "sent"
-                ? "Thank you — talk soon."
-                : status === "sending"
-                  ? "Sending…"
+              {status === "sending"
+                ? "Sending…"
+                : status === "sent"
+                  ? "Thank you — talk soon."
                   : "Send message"}
               <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
             </button>
-            {status === "error" && (
-              <p className="text-sm" style={{ color: "var(--burgundy)" }}>
-                Something went wrong. Please email {CONTACT_EMAIL} directly.
-              </p>
-            )}
+            <p
+              role="status"
+              aria-live="polite"
+              className="text-sm min-h-[1.25rem]"
+              style={{ color: "var(--burgundy)" }}
+            >
+              {status === "error" && (
+                <>
+                  Something went wrong. Please email{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="story-link">
+                    {CONTACT_EMAIL}
+                  </a>{" "}
+                  directly.
+                </>
+              )}
+            </p>
           </form>
         </div>
       </Section>

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { artworks } from "@/data/artworks";
@@ -27,10 +28,22 @@ export const Route = createFileRoute("/work")({
 const featured = artworks.slice(0, 3);
 const rest = artworks.slice(3);
 
+const filters = [
+  { key: "all", label: "All" },
+  { key: "available", label: "Available" },
+  { key: "sold", label: "Sold out" },
+] as const;
+type Filter = (typeof filters)[number]["key"];
+
 function WorkPage() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const shown = rest.filter((w) =>
+    filter === "all" ? true : filter === "sold" ? w.sold : !w.sold,
+  );
+
   return (
     <>
-      <section className="pt-40 pb-20 mx-auto max-w-[1500px] px-6 md:px-10">
+      <section className="pt-48 pb-20 mx-auto max-w-[1500px] px-6 md:px-10">
         <Reveal>
           <p className="eyebrow mb-8">Volume 02 — The Gallery</p>
         </Reveal>
@@ -70,7 +83,7 @@ function WorkPage() {
         <div className="space-y-32 md:space-y-48">
           {featured.map((w, i) => (
             <div
-              key={w.title}
+              key={w.slug}
               className={`grid md:grid-cols-12 gap-10 items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}
             >
               <Reveal className="md:col-span-7 zoom-wrap">
@@ -78,7 +91,7 @@ function WorkPage() {
                   <img
                     src={w.file}
                     alt={w.title}
-                    className="w-full h-[80vh] object-cover"
+                    className="w-full h-[60vh] md:h-[80vh] object-cover"
                     loading="lazy"
                   />
                 </Link>
@@ -87,12 +100,12 @@ function WorkPage() {
                 <Reveal>
                   <p className="eyebrow">No. 0{i + 1}</p>
                   <Link to="/product/$slug" params={{ slug: w.slug }} className="block">
-                    <h3 className="display-md mt-3 hover:opacity-80 transition">{w.title}</h3>
+                    <h2 className="display-md mt-3 hover:opacity-80 transition">{w.title}</h2>
                   </Link>
                 </Reveal>
                 <Reveal delay={0.1}>
                   <p className="italic-serif text-muted-foreground">
-                    Acrylic on canvas — original, signed by the artist.
+                    Original painting, signed by the artist.
                   </p>
                 </Reveal>
                 <Reveal delay={0.2}>
@@ -113,7 +126,7 @@ function WorkPage() {
                     params={{ slug: w.slug }}
                     className="inline-block text-xs tracking-[0.2em] uppercase border-b border-foreground pb-1 hover:opacity-70 transition"
                   >
-                    View &amp; enquire →
+                    {w.sold ? "View painting →" : "View & enquire →"}
                   </Link>
                 </Reveal>
               </div>
@@ -131,9 +144,32 @@ function WorkPage() {
           </>
         }
       >
+        <div role="group" aria-label="Filter paintings" className="mb-12 flex flex-wrap gap-3">
+          {filters.map((f) => {
+            const n = rest.filter((w) =>
+              f.key === "all" ? true : f.key === "sold" ? w.sold : !w.sold,
+            ).length;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                aria-pressed={filter === f.key}
+                onClick={() => setFilter(f.key)}
+                className={`px-5 py-2.5 rounded-full border text-sm transition-colors duration-500 ${
+                  filter === f.key
+                    ? "bg-foreground text-background border-foreground"
+                    : "border-border hover:border-foreground"
+                }`}
+              >
+                {f.label} <span className="opacity-60 tabular-nums">({n})</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10">
-          {rest.map((w, i) => (
-            <Reveal key={w.title} delay={(i % 6) * 0.04}>
+          {shown.map((w, i) => (
+            <Reveal key={`${filter}-${w.slug}`} delay={(i % 6) * 0.04}>
               <Link to="/product/$slug" params={{ slug: w.slug }} className="group block">
                 <figure>
                   <div className="zoom-wrap relative aspect-[4/5] overflow-hidden bg-secondary/40">
@@ -156,9 +192,9 @@ function WorkPage() {
                     <span className="font-[family-name:var(--font-display)] italic text-lg leading-tight group-hover:opacity-70 transition">
                       {w.title}
                     </span>
-                    {w.price && (
+                    {!w.sold && (
                       <span className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
-                        ₹{w.price}
+                        {w.price ? `₹${w.price}` : "On request"}
                       </span>
                     )}
                   </figcaption>

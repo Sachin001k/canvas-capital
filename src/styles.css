@@ -69,6 +69,9 @@
   --forest: oklch(0.42 0.04 155); /* #31473A */
   --gold: oklch(0.72 0.09 80); /* #C8A96B */
   --burgundy: oklch(0.42 0.07 25); /* #6E3B3B */
+  --forest-deep: oklch(0.29 0.035 155); /* footer / announcement strip */
+  --forest-tint: oklch(0.93 0.025 155); /* active nav pill */
+  --cream: oklch(0.96 0.012 85); /* text on dark green */
 
   --font-display: "Cormorant Garamond", "Playfair Display", ui-serif, Georgia, serif;
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
@@ -205,4 +208,35 @@
 /* Soft fade mask */
 .fade-y-mask {
   mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .zoom-wrap img {
+    transition: none;
+  }
+  .zoom-wrap:hover img {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 1px solid var(--forest);
+  outline-offset: 4px;
+}
+
+/* Eyebrow label on the dark footer */
+.footer-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
