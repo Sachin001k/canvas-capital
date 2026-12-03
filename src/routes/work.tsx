@@ -43,7 +43,7 @@ function WorkPage() {
 
   return (
     <>
-      <section className="pt-48 pb-20 mx-auto max-w-[1500px] px-6 md:px-10">
+      <section className="pt-40 pb-20 mx-auto max-w-[1500px] px-6 md:px-10">
         <Reveal>
           <p className="eyebrow mb-8">Volume 02 — The Gallery</p>
         </Reveal>

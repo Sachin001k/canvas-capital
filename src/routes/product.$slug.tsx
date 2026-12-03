@@ -85,7 +85,7 @@ function ProductPage() {
 
   return (
     <>
-      <section className="pt-40 pb-8 mx-auto max-w-[1500px] px-6 md:px-10">
+      <section className="pt-32 pb-8 mx-auto max-w-[1500px] px-6 md:px-10">
         <nav
           aria-label="Breadcrumb"
           className="text-xs tracking-[0.18em] uppercase text-muted-foreground flex flex-wrap gap-2"

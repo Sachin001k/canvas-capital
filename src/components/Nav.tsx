@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { site } from "@/data/site";
 
 const links = [
   { to: "/", label: "Home" },
@@ -42,31 +41,6 @@ export function Nav() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50">
-      {/* Announcement strip — collapses once the page is scrolled */}
-      <div
-        className={`overflow-hidden transition-[max-height] duration-500 ${
-          compact ? "max-h-0" : "max-h-12"
-        }`}
-        style={{ background: "var(--forest-deep)", color: "var(--cream)" }}
-      >
-        <div className="mx-auto max-w-[1500px] px-6 md:px-10 h-9 flex items-center justify-center gap-3 text-[11px] sm:text-xs tracking-wide">
-          <span className="truncate">
-            <span style={{ color: "var(--gold)" }}>{site.donationShare}</span> of every sale funds
-            girls&rsquo; education
-            <span className="hidden sm:inline"> through {site.ngo}</span>
-          </span>
-          <span className="hidden sm:inline">
-            <Link
-              to="/impact"
-              className="story-link whitespace-nowrap"
-              style={{ color: "var(--gold)" }}
-            >
-              See the impact →
-            </Link>
-          </span>
-        </div>
-      </div>
-
       {/* Main bar */}
       <div
         className={`transition-all duration-500 border-b ${
@@ -154,13 +128,6 @@ export function Nav() {
               </Link>
             ))}
           </nav>
-          <p
-            className="mx-6 mt-4 p-5 text-sm leading-relaxed"
-            style={{ background: "var(--forest-deep)", color: "var(--cream)" }}
-          >
-            <span style={{ color: "var(--gold)" }}>{site.donationShare}</span> of every sale funds
-            girls&rsquo; education through {site.ngo}.
-          </p>
         </div>
       )}
     </header>

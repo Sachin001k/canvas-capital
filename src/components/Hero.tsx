@@ -15,7 +15,7 @@ export function Hero() {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, -200]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] pt-36 lg:pt-40 pb-16 overflow-hidden">
+    <section ref={ref} className="relative min-h-[100svh] pt-28 lg:pt-32 pb-16 overflow-hidden">
       <div className="mx-auto max-w-[1500px] px-6 md:px-10 grid lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7 relative z-10">
           <motion.p

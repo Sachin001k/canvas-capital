@@ -31,7 +31,7 @@ export const Route = createFileRoute("/impact")({
 function ImpactPage() {
   return (
     <>
-      <section className="pt-48 pb-12 mx-auto max-w-[1500px] px-6 md:px-10">
+      <section className="pt-40 pb-12 mx-auto max-w-[1500px] px-6 md:px-10">
         <Reveal>
           <p className="eyebrow mb-8">Volume 04 — Impact</p>
         </Reveal>
